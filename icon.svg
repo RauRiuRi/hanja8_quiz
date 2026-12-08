@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="8급 한자">
+  <rect width="512" height="512" rx="112" fill="#1f6b57"/>
+  <rect x="30" y="30" width="452" height="452" rx="90" fill="none" stroke="#e9dfc7" stroke-width="10" opacity=".5"/>
+  <text x="256" y="350" font-family="'Noto Serif KR', 'Noto Serif CJK KR', serif" font-size="296"
+        text-anchor="middle" fill="#fbf7ec">八</text>
+</svg>
