@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리도록 앱 껍데기만 캐시 (HTML은 네트워크 우선) */
-const CACHE = "hanja8-v1";
+const CACHE = "hanja8-v2";
 const ASSETS = [
   "./",
   "./index.html",

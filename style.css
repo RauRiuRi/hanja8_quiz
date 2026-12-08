@@ -67,6 +67,7 @@ body {
 }
 
 button { font-family: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .is-hidden { display: none !important; }
 .muted { color: var(--muted); font-weight: 500; }
 
