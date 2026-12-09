@@ -67,7 +67,16 @@
     <section class="view is-hidden" id="viewQuiz" role="tabpanel" aria-labelledby="tabQuiz">
       <div class="setup">
         <h2 class="view-title">모의시험</h2>
-        <p class="view-sub">한자·훈음·단어를 섞어서 4지선다로 풀어요.</p>
+        <p class="view-sub" id="viewQuizSub">윤우 맞춤 쉬움 모드 — 한자와 뜻·소리, 짧은 한자어, 쉬운 문장으로 풀어요.</p>
+
+        <div class="setup-block">
+          <div class="setup-label">난이도</div>
+          <div class="seg seg-2" id="modeSeg" role="group" aria-label="난이도 모드">
+            <button class="seg-btn is-active" data-mode="easy" type="button" aria-pressed="true">쉬움 · 윤우 맞춤</button>
+            <button class="seg-btn" data-mode="hard" type="button" aria-pressed="false">시험 연습 · 빈칸</button>
+          </div>
+          <p class="mode-desc" id="modeDesc">빈칸(□) 문제 없이, 뜻·소리와 짧은 한자어·쉬운 문장만 나와요.</p>
+        </div>
 
         <div class="setup-block">
           <div class="setup-label">문항 수</div>
@@ -80,11 +89,11 @@
 
         <div class="setup-block">
           <div class="setup-label">문제 유형 <span class="muted">— 4가지가 골고루 섞여요</span></div>
-          <ul class="type-list">
-            <li><b>①</b> 한자를 보고 훈·음 고르기</li>
-            <li><b>②</b> 훈·음을 보고 한자 고르기</li>
-            <li><b>③</b> 대표 단어의 독음 맞히기</li>
-            <li><b>④</b> 단어 빈칸에 들어갈 한자 고르기</li>
+          <ul class="type-list" id="typeList">
+            <li><b>①</b> 한자를 보고 뜻·소리 고르기</li>
+            <li><b>②</b> 뜻·소리를 보고 한자 고르기</li>
+            <li><b>③</b> 두 글자 한자어 읽기 (예: 土山 → 토산)</li>
+            <li><b>④</b> 쉬운 문장 속 [ ]에 맞는 한자 고르기</li>
           </ul>
         </div>
 

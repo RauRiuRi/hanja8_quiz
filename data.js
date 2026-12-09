@@ -313,6 +313,61 @@ const HANJA = [
   }
 ];
 
+/* ---------- 6살 눈높이 예문 (우리말 [ ]에 맞는 한자 고르기) ----------
+   word: [ ] 안에 든 우리말, text: 문제로 보여 줄 문장, except: 정답과 헷갈리는 글자 */
+const EASY_SENT = {
+  "校": { word: "학교",   text: "동생과 함께 [학교]에 갔어요." },
+  "敎": { word: "가르쳐", text: "선생님이 우리에게 글자를 [가르쳐] 주세요." },
+  "九": { word: "아홉",   text: "숫자 [아홉]은 열보다 하나 작아요." },
+  "國": { word: "나라",   text: "우리 [나라]를 사랑해요.", except: ["韓"] },
+  "軍": { word: "군사",   text: "옛날 할아버지는 [군사]였대요." },
+  "金": { word: "쇠",     text: "[쇠]로 만든 못은 아주 단단해요." },
+  "南": { word: "남쪽",   text: "따뜻한 [남쪽]으로 제비가 날아갔어요." },
+  "女": { word: "여자",   text: "[여자] 아이가 예쁜 꽃을 들고 있어요." },
+  "年": { word: "해",     text: "설날에는 새 [해]를 맞이해요." },
+  "大": { word: "큰",     text: "코끼리는 [큰] 동물이에요." },
+  "東": { word: "동쪽",   text: "아침 해는 [동쪽]에서 떠올라요." },
+  "六": { word: "여섯",   text: "사과가 [여섯] 개 남았어요." },
+  "萬": { word: "일만",   text: "저금통에 [일만] 원을 모았어요." },
+  "母": { word: "엄마",   text: "[엄마]가 나를 꼭 안아 주셨어요." },
+  "木": { word: "나무",   text: "숲에는 [나무]가 아주 많아요." },
+  "門": { word: "문",     text: "마당 [문]을 활짝 열었어요." },
+  "民": { word: "백성",   text: "[백성]들은 임금님께 고개 숙여 인사했어요.", except: ["王"] },
+  "白": { word: "하얀",   text: "[하얀] 눈이 소복소복 내려요." },
+  "父": { word: "아빠",   text: "[아빠]가 나를 어깨에 태워 주셨어요." },
+  "北": { word: "북쪽",   text: "추운 [북쪽]에서 찬 바람이 불어와요." },
+  "四": { word: "네",     text: "책상 다리에 바퀴가 [네] 개 달려 있어요." },
+  "山": { word: "산",     text: "높은 [산]에 올라가서 크게 소리쳤어요." },
+  "三": { word: "세",     text: "양초 [세] 개를 켜고 생일을 축하했어요." },
+  "生": { word: "태어났어요", text: "아기 새가 알에서 [태어났어요]." },
+  "西": { word: "서쪽",   text: "해가 [서쪽]으로 넘어가요." },
+  "先": { word: "먼저",   text: "줄을 설 때는 [먼저] 온 사람이 앞에 서요." },
+  "小": { word: "작아요", text: "개미는 아주 [작아요]." },
+  "水": { word: "물",     text: "목이 말라서 [물]을 벌컥 마셨어요." },
+  "室": { word: "집",     text: "우리 [집]에는 방이 세 개 있어요." },
+  "十": { word: "열",     text: "손가락은 모두 [열] 개예요." },
+  "五": { word: "다섯",   text: "한 손에는 손가락이 [다섯] 개 있어요." },
+  "王": { word: "임금님", text: "옛날에는 [임금님]이 나라를 다스렸어요.", except: ["民"] },
+  "外": { word: "바깥",   text: "비가 와서 [바깥]에 나가지 못했어요." },
+  "月": { word: "달",     text: "밤하늘에 둥근 [달]이 떴어요." },
+  "二": { word: "두",     text: "사과가 [두] 개 남았어요." },
+  "人": { word: "사람",   text: "착한 [사람]이 길 잃은 강아지를 도와줬어요." },
+  "一": { word: "한",     text: "지우개가 [한] 개뿐이었어요." },
+  "日": { word: "해",     text: "아침 [해]가 떠오르자 바다 물결이 반짝거렸습니다." },
+  "長": { word: "긴",     text: "기린은 목이 아주 [긴] 동물이에요." },
+  "弟": { word: "동생",   text: "내 [동생]은 장난을 좋아해요." },
+  "中": { word: "가운데", text: "상자 [가운데]에 선물이 들어 있어요." },
+  "靑": { word: "푸른",   text: "[푸른] 하늘이 높이 펼쳐졌어요." },
+  "寸": { word: "마디",   text: "팔을 펴고 손목에서 한 [마디]만큼 재어 보았어요." },
+  "七": { word: "일곱",   text: "무지개 색깔은 [일곱] 가지예요." },
+  "土": { word: "흙",     text: "화분에 [흙]을 가득 담았어요." },
+  "八": { word: "여덟",   text: "문어의 다리는 [여덟] 개예요." },
+  "學": { word: "배워요", text: "우리는 학교에서 글자를 [배워요]." },
+  "韓": { word: "한국",   text: "우리 [한국] 사람들은 김치를 좋아해요.", except: ["國"] },
+  "兄": { word: "형",     text: "나보다 나이가 많은 [형]이 있어요." },
+  "火": { word: "불",     text: "캠프파이어에서 [불]이 활활 타올랐어요." }
+};
+
 /* ---------- 문제 생성 (순수 로직) ---------- */
 
 const ALL_WORDS = [];
@@ -331,23 +386,104 @@ function shuffle(arr) {
   return a;
 }
 
-function pickDistinct(pool, answer, n, key) {
+/* easy(쉬움 · 6살 맞춤)에는 □ 빈칸 문제가 절대 섞이지 않는다 */
+const TYPE_CYCLE = {
+  easy: ["hun", "hanja", "read", "sentence"],
+  hard: ["hun", "hanja", "read", "blank"]
+};
+
+/* "쇠 금 / 성 김" → { hun: "쇠", eum: "금" } */
+function hunParts(hun) {
+  const first = String(hun).split(" / ")[0].split(" ");
+  return { hun: first[0] || "", eum: first[1] || "" };
+}
+
+function byScore(list) {
+  return list.slice().sort(function (a, b) { return (b.score - a.score) || (a.rand - b.rand); });
+}
+
+/* 한자 보기 — 같은 부수(모양이 비슷)·같은 음의 함정은 뒤로 미룬다 */
+function hanjaChoices(h, n, filter) {
+  const a = hunParts(h.hun);
+  const pool = HANJA.filter(function (x) {
+    if (x.ch === h.ch || x.hun === h.hun) return false;
+    return filter ? filter(x) : true;
+  });
+  const scored = shuffle(pool).map(function (x, i) {
+    const p = hunParts(x.hun);
+    let score = 0;
+    if (x.radical === h.radical) score -= 3;
+    if (p.hun === a.hun) score -= 4;   // 훈이 같은 글자(날 생 / 날 일)는 보기에 두지 않는다
+    if (p.eum && a.eum && p.eum === a.eum) score -= 2;
+    if (x.strokes === h.strokes) score -= 1;
+    if (x.cat === h.cat) score += 1;
+    return { ch: x.ch, score: score, rand: i };
+  });
+  return byScore(scored).slice(0, n).map(function (o) { return o.ch; });
+}
+
+/* 훈음 보기 — 훈이 같은 글자(날 생 / 날 일)는 정답이 둘이 되므로 빼고, 음이 겹치는 보기는 뒤로 */
+function hunChoices(h, n) {
+  const a = hunParts(h.hun);
   const seen = {};
-  seen[answer] = true;
+  seen[h.hun] = true;
+  const scored = shuffle(HANJA).map(function (x, i) {
+    const p = hunParts(x.hun);
+    let score = 0;
+    if (p.hun === a.hun) score -= 5;
+    if (p.eum && a.eum && p.eum === a.eum) score -= 2;
+    if (x.cat === h.cat) score += 1;
+    return { v: x.hun, score: score, rand: i };
+  });
   const out = [];
-  const shuffled = shuffle(pool);
-  for (let i = 0; i < shuffled.length && out.length < n; i++) {
-    const v = key ? key(shuffled[i]) : shuffled[i];
-    if (!v || seen[v]) continue;
-    seen[v] = true;
-    out.push(v);
-  }
+  byScore(scored).forEach(function (o) {
+    if (out.length >= n || seen[o.v] || o.score <= -5) return;
+    seen[o.v] = true;
+    out.push(o.v);
+  });
   return out;
 }
 
-const TYPE_CYCLE = ["hun", "hanja", "read", "blank"];
+/* 한자어 독음 보기 — 쉬움 모드는 두 글자 한자어만, 음이 겹치는 보기는 뒤로 */
+function readingChoices(answer, n, easy) {
+  const pool = easy ? ALL_WORDS.filter(function (w) { return w.word.length === 2; }) : ALL_WORDS;
+  const seen = {};
+  seen[answer] = true;
+  function sharesSyllable(read) {
+    for (let i = 0; i < read.length; i++) {
+      if (answer.indexOf(read.charAt(i)) >= 0) return true;
+    }
+    return false;
+  }
+  const scored = shuffle(pool).map(function (w, i) {
+    let score = 0;
+    if (easy && sharesSyllable(w.read)) score -= 2;
+    return { v: w.read, score: score, rand: i };
+  });
+  const out = [];
+  byScore(scored).forEach(function (o) {
+    if (out.length >= n || seen[o.v]) return;
+    seen[o.v] = true;
+    out.push(o.v);
+  });
+  return out;
+}
 
-function makeQuestion(type, h) {
+/* 문장 보기 — [ ] 안의 말과 같은 뜻을 가진 글자가 보기에 끼지 않게 거른다 */
+function sentenceChoices(h, sent, n) {
+  const word = sent.word;
+  const except = sent.except || [];
+  return hanjaChoices(h, n, function (x) {
+    if (except.indexOf(x.ch) >= 0) return false;
+    if (x.hun.indexOf(word) >= 0) return false;
+    if (word.indexOf(hunParts(x.hun).hun) >= 0) return false;
+    const s = EASY_SENT[x.ch];
+    if (s && s.word === word) return false;
+    return true;
+  });
+}
+
+function makeQuestion(type, h, easy) {
   const base = {
     kind: type,
     ch: h.ch,
@@ -360,61 +496,73 @@ function makeQuestion(type, h) {
     words: h.words
   };
 
+  if (type === "sentence") {
+    const sent = EASY_SENT[h.ch];
+    if (!sent) return makeQuestion("hun", h, easy);
+    return Object.assign(base, {
+      prompt: "빈 곳에 어울리는 한자를 골라 보세요.",
+      display: sent.text,
+      displayKind: "sentence",
+      answer: h.ch,
+      options: shuffle([h.ch].concat(sentenceChoices(h, sent, 3)))
+    });
+  }
+
   if (type === "hun") {
     const answer = h.hun;
-    const distractors = pickDistinct(HANJA, answer, 3, function (x) { return x.hun; });
     return Object.assign(base, {
-      prompt: "다음 한자의 훈과 음으로 알맞은 것은?",
+      prompt: easy ? "이 한자는 무슨 뜻·소리일까요?" : "다음 한자의 훈과 음으로 알맞은 것은?",
       display: h.ch,
       displayKind: "hanja",
       answer: answer,
-      options: shuffle([answer].concat(distractors))
+      options: shuffle([answer].concat(hunChoices(h, 3)))
     });
   }
 
   if (type === "hanja") {
     const answer = h.ch;
-    const distractors = pickDistinct(HANJA, answer, 3, function (x) { return x.ch; });
     return Object.assign(base, {
-      prompt: "다음 훈과 음에 해당하는 한자는?",
+      prompt: easy ? "'" + h.hun.split(" / ")[0] + "' 한자는 어느 것일까요?" : "다음 훈과 음에 해당하는 한자는?",
       display: h.hun,
       displayKind: "hun",
       answer: answer,
-      options: shuffle([answer].concat(distractors))
+      options: shuffle([answer].concat(hanjaChoices(h, 3)))
     });
   }
 
-  const wordEntry = h.words[Math.floor(Math.random() * h.words.length)];
+  // 읽기 문제는 쉬움 모드에서 두 글자 한자어만 쓴다 (예: 土山 → 토산)
+  const wordPool = easy ? h.words.filter(function (w) { return w[0].length === 2; }) : h.words;
+  const wordList = wordPool.length ? wordPool : h.words;
+  const wordEntry = wordList[Math.floor(Math.random() * wordList.length)];
 
   if (type === "read") {
     const answer = wordEntry[1];
-    const distractors = pickDistinct(ALL_WORDS, answer, 3, function (x) { return x.read; });
     return Object.assign(base, {
-      prompt: "다음 단어의 독음으로 알맞은 것은?",
+      prompt: easy ? "이 한자어는 어떻게 읽을까요?" : "다음 단어의 독음으로 알맞은 것은?",
       display: wordEntry[0],
       displayKind: "word",
       wordEntry: wordEntry,
       answer: answer,
-      options: shuffle([answer].concat(distractors))
+      options: shuffle([answer].concat(readingChoices(answer, 3, easy)))
     });
   }
 
-  // blank
+  // blank — 시험 연습(hard) 모드에서만 나온다
   const answer = h.ch;
   const blanked = wordEntry[0].split("").map(function (c) { return c === h.ch ? "□" : c; }).join("");
-  const distractors = pickDistinct(HANJA, answer, 3, function (x) { return x.ch; });
   return Object.assign(base, {
     prompt: "□에 들어갈 한자는?",
     display: blanked,
     displayKind: "blank",
     wordEntry: wordEntry,
     answer: answer,
-    options: shuffle([answer].concat(distractors))
+    options: shuffle([answer].concat(hanjaChoices(h, 3)))
   });
 }
 
 function buildQuiz(opts) {
   const o = opts || {};
+  const easy = o.mode !== "hard";
   const pool = (o.pool && o.pool.length ? o.pool : HANJA).slice();
   let count = Math.max(1, Math.min(o.count || 10, 100));
 
@@ -430,18 +578,20 @@ function buildQuiz(opts) {
     while (picked.length < count) { picked.push(extra[i % extra.length]); i++; }
   }
 
-  const offset = Math.floor(Math.random() * TYPE_CYCLE.length);
+  const cycle = easy ? TYPE_CYCLE.easy : TYPE_CYCLE.hard;
+  const offset = Math.floor(Math.random() * cycle.length);
   return picked.map(function (h, i) {
-    const type = TYPE_CYCLE[(i + offset) % TYPE_CYCLE.length];
-    return makeQuestion(type, h);
+    const type = cycle[(i + offset) % cycle.length];
+    return makeQuestion(type, h, easy);
   });
 }
 
 if (typeof window !== "undefined") {
   window.HANJA = HANJA;
   window.CATEGORIES = CATEGORIES;
+  window.EASY_SENT = EASY_SENT;
   window.buildQuiz = buildQuiz;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { HANJA: HANJA, CATEGORIES: CATEGORIES, buildQuiz: buildQuiz };
+  module.exports = { HANJA: HANJA, CATEGORIES: CATEGORIES, EASY_SENT: EASY_SENT, buildQuiz: buildQuiz };
 }

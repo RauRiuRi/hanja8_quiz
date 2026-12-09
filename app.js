@@ -17,7 +17,7 @@
       fav: [],
       wrong: {},
       lastResult: null,
-      settings: { hideHun: false, count: 10 }
+      settings: { hideHun: false, count: 10, mode: "easy" }
     };
   }
 
@@ -40,6 +40,7 @@
       if (p.settings) {
         s.settings.hideHun = !!p.settings.hideHun;
         s.settings.count = [10, 20, 50].indexOf(p.settings.count) >= 0 ? p.settings.count : 10;
+        s.settings.mode = p.settings.mode === "hard" ? "hard" : "easy";
       }
     } catch (e) { /* 저장값이 깨졌으면 새로 시작 */ }
     return s;
@@ -319,13 +320,50 @@
   }
 
   /* ───────── 모의시험 설정 ───────── */
+  var MODE_INFO = {
+    easy: {
+      sub: "윤우 맞춤 쉬움 모드 — 한자와 뜻·소리, 짧은 한자어, 쉬운 문장으로 풀어요.",
+      types: [
+        "<b>①</b> 한자를 보고 뜻·소리 고르기",
+        "<b>②</b> 뜻·소리를 보고 한자 고르기",
+        "<b>③</b> 두 글자 한자어 읽기 (예: 土山 → 토산)",
+        "<b>④</b> 쉬운 문장 속 [ ]에 맞는 한자 고르기"
+      ],
+      start: "문제 풀기 시작",
+      desc: "빈칸(□) 문제 없이, 뜻·소리와 짧은 한자어·쉬운 문장만 나와요."
+    },
+    hard: {
+      sub: "8급 실전 연습 — 한자·훈음·단어·빈칸 문제를 섞어서 풀어요.",
+      types: [
+        "<b>①</b> 한자를 보고 훈·음 고르기",
+        "<b>②</b> 훈·음을 보고 한자 고르기",
+        "<b>③</b> 대표 단어의 독음 맞히기",
+        "<b>④</b> 단어 빈칸(□)에 들어갈 한자 고르기"
+      ],
+      start: "시험 시작",
+      desc: "빈칸(□) 문제까지 나오는 8급 실전 연습이에요."
+    }
+  };
+
   function renderSetup() {
     var count = state.settings.count;
-    $$(".seg-btn").forEach(function (b) {
+    $$(".seg-btn[data-count]").forEach(function (b) {
       var on = Number(b.dataset.count) === count;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+
+    var mode = state.settings.mode === "hard" ? "hard" : "easy";
+    $$(".seg-btn[data-mode]").forEach(function (b) {
+      var on = b.dataset.mode === mode;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var info = MODE_INFO[mode];
+    $("#viewQuizSub").textContent = info.sub;
+    $("#typeList").innerHTML = info.types.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    $("#modeDesc").textContent = info.desc;
+    $("#startQuiz").textContent = info.start;
 
     var wrongN = Object.keys(state.wrong).length;
     var wb = $("#startWrongQuiz");
@@ -349,11 +387,22 @@
     }
   }
 
-  $$(".seg-btn").forEach(function (b) {
+  $$(".seg-btn[data-count]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.settings.count = Number(b.dataset.count);
       saveState();
       renderSetup();
+    });
+  });
+
+  $$(".seg-btn[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = b.dataset.mode === "hard" ? "hard" : "easy";
+      if (state.settings.mode === next) return;
+      state.settings.mode = next;
+      saveState();
+      renderSetup();
+      toast(next === "hard" ? "시험 연습 모드로 바꿨어요 (빈칸 문제 포함)" : "쉬움 모드로 바꿨어요");
     });
   });
 
@@ -374,7 +423,7 @@
   /* ───────── 퀴즈 진행 ───────── */
   function startQuiz(count, pool, retryWrong) {
     quiz = {
-      questions: buildQuiz({ count: count, pool: pool || undefined }),
+      questions: buildQuiz({ count: count, pool: pool || undefined, mode: state.settings.mode }),
       index: 0,
       answers: [],
       retryWrong: !!retryWrong,
@@ -410,6 +459,21 @@
       e2.className = "big-hun";
       e2.textContent = q.display;
       disp.appendChild(e2);
+    } else if (q.displayKind === "sentence") {
+      var e5 = document.createElement("div");
+      e5.className = "big-sent";
+      q.display.split(/(\[[^\]]*\])/).forEach(function (part) {
+        if (!part) return;
+        if (part.charAt(0) === "[") {
+          var slot = document.createElement("span");
+          slot.className = "slot";
+          slot.textContent = part.slice(1, -1);
+          e5.appendChild(slot);
+        } else {
+          e5.appendChild(document.createTextNode(part));
+        }
+      });
+      disp.appendChild(e5);
     } else if (q.displayKind === "blank") {
       var e3 = document.createElement("div");
       e3.className = "big-word";
@@ -435,7 +499,7 @@
       b.type = "button";
       b.className = "opt";
       b.dataset.value = opt;
-      var isHanja = q.kind === "hanja" || q.kind === "blank";
+      var isHanja = q.kind === "hanja" || q.kind === "blank" || q.kind === "sentence";
       b.innerHTML = '<span class="mark" aria-hidden="true">' + marks[i] + "</span>" +
         '<span class="opt-text' + (isHanja ? " hanja-opt" : "") + '">' + opt + "</span>";
       b.addEventListener("click", function () { chooseOption(i); });
@@ -571,7 +635,7 @@
     // 현재 결과 화면 위에 새 시험을 쌓지 않고, 결과를 새 퀴즈로 바꾼다.
     var count = pool ? Math.min(50, pool.length) : state.settings.count;
     quiz = {
-      questions: buildQuiz({ count: count, pool: pool || undefined }),
+      questions: buildQuiz({ count: count, pool: pool || undefined, mode: state.settings.mode }),
       index: 0,
       answers: [],
       retryWrong: !!retryWrong,

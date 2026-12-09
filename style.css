@@ -294,6 +294,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--line);
   border-radius: 13px;
 }
+.seg.seg-2 { grid-template-columns: repeat(2, 1fr); }
 .seg-btn {
   padding: 11px 6px;
   border: 0; border-radius: 9px;
@@ -302,6 +303,11 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   font-size: 13px; font-weight: 700;
 }
 .seg-btn.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.mode-desc {
+  margin: 8px 2px 0;
+  font-size: 12px; line-height: 1.5;
+  color: var(--muted);
+}
 
 .type-list { list-style: none; margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .type-list li { display: flex; gap: 10px; padding: 6px 0; font-size: 13.5px; color: var(--ink); }
@@ -489,6 +495,25 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .q-display .big-hanja { font-family: var(--font-hanja); font-size: clamp(64px, 20vw, 92px); line-height: 1.05; }
 .q-display .big-hun { font-family: var(--font-ui); font-size: clamp(24px, 7vw, 32px); font-weight: 800; letter-spacing: -.02em; }
 .q-display .big-word { font-family: var(--font-hanja); font-size: clamp(46px, 14vw, 60px); letter-spacing: .06em; }
+.q-display .big-sent {
+  font-family: var(--font-ui);
+  font-size: clamp(18px, 5.2vw, 23px);
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+.q-display .big-sent .slot {
+  display: inline-block;
+  min-width: 2.1em;
+  margin: 0 .18em;
+  padding: 0 .35em .06em;
+  border-bottom: 2.5px solid var(--red);
+  border-radius: 7px 7px 0 0;
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 800;
+}
 .q-display .blank { color: var(--red); }
 
 .options { display: flex; flex-direction: column; gap: 8px; }
@@ -592,6 +617,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   .grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .tab { font-size: 12.5px; gap: 4px; }
   .tab-ico { display: none; }
+  .seg-btn { font-size: 12px; padding: 10px 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
