@@ -40,7 +40,7 @@
       if (p.settings) {
         s.settings.hideHun = !!p.settings.hideHun;
         s.settings.count = [10, 20, 50].indexOf(p.settings.count) >= 0 ? p.settings.count : 10;
-        s.settings.mode = p.settings.mode === "hard" ? "hard" : "easy";
+        // 난이도는 저장하지 않는다 — 앱을 새로 열면 항상 '쉬움(윤우 맞춤)'으로 시작
       }
     } catch (e) { /* 저장값이 깨졌으면 새로 시작 */ }
     return s;

@@ -89,7 +89,7 @@ tools/          데이터 검증 · 아이콘 생성 · UI 자동 점검 스크�
 
 - 문제 생성은 순수 함수 `buildQuiz({count, pool, mode})`입니다. `mode`는 `"easy"`(기본) 또는 `"hard"`이며, 랜덤 4지선다는 항상 정답 포함·중복 없음이 보장됩니다.
 - `app.js`의 주석 `var quiz = null;`은 UI 테스트(`tools/test_ui.py`)가 현재 문제를 읽는 훅을 주입하는 지점입니다. 배포 파일 자체에는 훅이 없습니다.
-- 앱을 수정해 배포할 때 `sw.js`의 `CACHE` 이름(`hanja8-v3` → `v4`)을 올리고, `index.html`에서 `style.css?v=` / `data.js?v=` / `app.js?v=` 의 버전도 같이 올리면 기존 사용자의 폰에서도 한 번 열 때 바로 새 버전이 적용됩니다(서비스워커 설치 단계는 `cache: "reload"`로 새로 받 고 HTTP 캐시를 건너뜁니다).
+- 앱을 수정해 배포할 때 `sw.js`의 `CACHE` 이름(`hanja8-v4` → `v5`)을 올리고, `index.html`에서 `style.css?v=` / `data.js?v=` / `app.js?v=` 의 버전도 같이 올리면 기존 사용자의 폰에서도 한 번 열 때 바로 새 버전이 적용됩니다(서비스워커 설치 단계는 `cache: "reload"`로 새로 받 고 HTTP 캐시를 건너뜁니다).
 - 기록은 서버로 전송되지 않습니다. 브라우저 저장소를 지우면 함께 사라집니다.
 
 ## 저작권

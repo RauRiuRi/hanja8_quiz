@@ -146,6 +146,20 @@ with sync_playwright() as p:
     check("결과 화면 도달", pg.locator("#quizResult").is_visible())
     print("   진행 중 본 유형:", seen_kinds)
 
+    # ── 난이도 선택은 저장되지 않고, 앱을 새로 열면 항상 쉬움 ──
+    pg.locator("#resultHome").click()
+    pg.wait_for_timeout(250)
+    pg.locator("#tabQuiz").click()
+    pg.wait_for_timeout(200)
+    pg.locator('.seg-btn[data-mode="hard"]').click()
+    pg.wait_for_timeout(200)
+    check("시험 연습 선택 시 버튼 문구", pg.locator("#startQuiz").inner_text().strip() == "시험 시작", pg.locator("#startQuiz").inner_text())
+    pg.reload()
+    pg.wait_for_timeout(350)
+    pg.locator("#tabQuiz").click()
+    pg.wait_for_timeout(200)
+    check("새로 열면 다시 쉬움", "is-active" in pg.locator('.seg-btn[data-mode="easy"]').get_attribute("class"), pg.locator("#startQuiz").inner_text())
+
     check("JS 오류 없음", len(errors) == 0, errors[:3])
     b.close()
 

@@ -1,11 +1,11 @@
 /* 오프라인에서도 열리도록 앱 껍데기만 캐시 (HTML은 네트워크 우선) */
-const CACHE = "hanja8-v4";
+const CACHE = "hanja8-v5";
 const ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=4",
-  "./data.js?v=4",
-  "./app.js?v=4",
+  "./style.css?v=5",
+  "./data.js?v=5",
+  "./app.js?v=5",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
