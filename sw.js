@@ -1,11 +1,11 @@
 /* 오프라인에서도 열리도록 앱 껍데기만 캐시 (HTML은 네트워크 우선) */
-const CACHE = "hanja8-v3";
+const CACHE = "hanja8-v4";
 const ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./data.js",
-  "./app.js",
+  "./style.css?v=4",
+  "./data.js?v=4",
+  "./app.js?v=4",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
@@ -13,7 +13,18 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // HTTP 캐시(max-age)에 남은 옛 파일을 물지 않도록 cache: "reload"로 새로 받는다
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(ASSETS.map((u) =>
+        fetch(new Request(u, { cache: "reload" }))
+          .then((res) => {
+            if (!res || !res.ok) throw new Error("cache miss: " + u);
+            return c.put(u, res);
+          })
+      )))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {

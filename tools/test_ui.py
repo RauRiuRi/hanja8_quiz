@@ -75,7 +75,7 @@ with sync_playwright() as p:
         )
         route.fulfill(response=resp, body=body)
 
-    ctx.route("**/app.js", inject_hook)
+    ctx.route("**/app.js*", inject_hook)
     pg = ctx.new_page()
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))

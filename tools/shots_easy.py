@@ -34,7 +34,7 @@ with sync_playwright() as p:
         body = resp.text().replace("var quiz = null;", "var quiz = null; window.__getQuiz = function () { return quiz; };", 1)
         route.fulfill(response=resp, body=body)
 
-    ctx.route("**/app.js", inject_hook)
+    ctx.route("**/app.js*", inject_hook)
     pg = ctx.new_page()
     pg.goto(URL)
     pg.wait_for_timeout(300)
